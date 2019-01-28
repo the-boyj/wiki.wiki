@@ -21,9 +21,8 @@
 
 ---
 ## Awaken 이벤트의 payload
-* FCM을 통해 수신되는 데이터로 그 구조는 다음과 같다.
+* FCM을 통해 깨어난 Client가 시그널링 서버에 연결을 시도하는 이벤트
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | room |  string |  | Yes | FCM에 의해 전달받은 room 이름 (UUID) | 1.x | |
-| caller > tel | string | | Yes | 통화 송신자 번호 | 1.x | |
