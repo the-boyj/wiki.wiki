@@ -21,7 +21,7 @@
 
 ---
 ## Awaken 이벤트의 payload
-* FCM을 통해 수신되는 데이터로 message > data에 존재하며 그 구조는 다음과 같다.
+* FCM을 통해 수신되는 데이터로 그 구조는 다음과 같다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
