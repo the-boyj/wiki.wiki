@@ -20,7 +20,8 @@ EVENT_READY = "ready" : (accept) : 시그널링 서버가 피어들에게 브로
  
 EVENT_SEND_SDP = "ssdp" : 피어가 서버로 SDP 전송
 
-EVENT_RECEIVE_SDP = "rsdp" : 서버가 (브로드캐스팅) SDP 돌려줌 
+EVENT_RECEIVE_SDP = "rsdp" : 서버가 (브로드캐스팅) SDP 돌려줌
+* 이 경우 socket.io의 broadcast가 아닌 in을 사용한다면 자기 자신에게 보내는 것을 막을 수 있습니다.
 
 ---
 
