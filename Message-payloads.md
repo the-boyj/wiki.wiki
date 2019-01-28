@@ -20,8 +20,8 @@
 
 
 ---
-## accept 이벤트의 payload
-* 통화 연결을 수락한 수신자가 시그널링 서버에 보내는 payload
+## awaken 이벤트의 payload
+* FCM에 의해 깨어난 수신자가 시그널링 서버와 연결하면서 보내는 payload
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
