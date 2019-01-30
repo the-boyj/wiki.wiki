@@ -10,6 +10,8 @@ EVENT_CREATED="created" : 시그널링 서버가 다이얼을 보낸 피어에�
 
 EVENT_AWAKEN = "awaken" : 2번 피어가 서버에 연결할 때 보내는 요청(FCM 받아서 꺰)
 
+EVENT_KNOCK = "knock" : 2번 피어가 서버에게 "awaken"을 받았음을 알림
+
 EVENT_ACCEPT = "accept": 2번 피어가 전화를 허락
 
 EVENT_REJECT = "reject" : 2번 피어가 전화를 거부
