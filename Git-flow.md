@@ -98,4 +98,4 @@ feature가 develop으로 머지될 경우로 가정하여 다음과 같은 커�
 1. 기본적으로 my -> the-boyj의 pull request의 경우 merge 혹은 rebase를 추천한다.  
 (feature의 변경 사항이 생길 수 있기 때문에)
 2. feature branch -> develop branch로의 pull request의 경우 rebase를 적극 권장하지만  
-[3-2](https://github.com/the-boyj/wiki/wiki/_new#3-%EA%B0%9C%EB%B0%9C)를 수행했을 경우 feature branch와 무관한 커밋들이 많이 추가되므로 Squash and Merge를 적극 추천한다.
+[3-2](https://github.com/the-boyj/wiki/wiki/Git-flow#3-%EA%B0%9C%EB%B0%9C)를 수행했을 경우 feature branch와 무관한 커밋들이 많이 추가되므로 Squash and Merge를 적극 추천한다.
