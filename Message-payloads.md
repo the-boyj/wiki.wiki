@@ -1,4 +1,12 @@
-## Dial 이벤트의 FCM payload
+## dial
+* dial 이벤트에서 Caller가 시그널링 서버로 전달하는 메시지 payload
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| deviceToken |  String |  | Yes | FCM 요청을 위한 통화 상대의 device token | 1.x | |
+
+
+## dial 이벤트의 FCM payload
 ```javascript
 // FCM payload
 {
@@ -15,14 +23,119 @@
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
-| room |  string |  | Yes | Awaken 이벤트 시 소켓이 연결되어야 할 room 이름 (UUID) | 1.x | |
+| room |  string |  | Yes | awaken 이벤트 시 소켓이 연결되어야 할 room 이름 (UUID) | 1.x | |
 | caller > tel | string | | Yes | 통화 송신자 번호 | 1.x | |
 
 
----
-## awaken 이벤트의 payload
-* FCM에 의해 깨어난 수신자가 시그널링 서버와 연결하면서 보내는 payload
+## awaken
+* FCM에 의해 깨어난 Callee가 시그널링 서버와 연결하면서 보내는 payload
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | room |  string |  | Yes | FCM에 의해 전달받은 room 이름 (UUID) | 1.x | |
+
+
+## created
+* 시그널링 서버가 awaken 이벤트를 받는 즉시 Caller에게 Callee가 room에 들어왔음을 알림
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## knock
+* 시그널링 서버가 awaken 이벤트를 받는 즉시 Callee에게 room에 성공적으로 들어갔음을 알림.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## accept
+* Callee가 시그널링 서버에 통화 연결을 승인함을 알림.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## reject
+* Callee가 시그널링 서버에 통화 연결을 거절함을 알림.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## ready
+* 시그널링 서버가 Callee로 부터 accept이벤트를 받은 직후 Caller, Callee에 SDP 및 ICECandidate 교환을 알림.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## ssdp
+* 시그널링 서버가 Caller, Callee로 부터 SDP를 넘겨받음
+* Caller -> 시그널링 서버: 자신의 SDP를 Offer 형식으로 전달
+* Callee -> 시그널링 서버: 자신의 SDP를 Answer 형식으로 전달
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
+
+
+## rsdp
+* 시그널링 서버가 ssdp에서 받은 SDP를 상대에게 브로드캐스팅
+* 시그널링 서버 -> Callee: Caller로 부터의 SDP(Offer)를 Callee에게 브로드캐스팅
+* 시그널링 서버 -> Caller: Callee로 부터의 SDP(Answer)를 Caller에게 브로드캐스팅
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
+
+
+## sice
+* 시그널링 서버가 Caller, Callee로 부터 ICECandidate를 넘겨받음
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| iceCandidate | String | | Yes | IceCandidate 참조 | 1.x | |
+
+
+## rice
+* 시그널링 서버가 sice에서 전달받은 Candidate를 상대에게 브로드캐스팅
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| iceCandidate | String | | Yes | IceCandidate 참조 | 1.x | |
+
+
+## bye
+* 통화 종료를 의미하며 시그널링 서버, 앱이 각각 보낼 수 있지만 그 의미가 다르다.
+* 앱 -> 시그널링 서버: 사용자의 통화 종료 요청 혹은 앱의 장애로 인한 종료 요청으로 이 이벤트 발생 직후 통화가 종료되지 않는다.
+* 시그널링 서버 -> 앱: 앱으로 부터 bye이벤트를 받았을 때 해당 room의 모든 socket으로 bye를 브로드캐스팅 하며 앱이 해당 이벤트를 받게 되면 즉시 통화가 종료된다.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+
+## serverError
+* 서버가 catch한 에러로서 앱에 브로드캐스팅 된다.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| code | Integer | 3 | Yes | 에러 상태를 나타내는 3자리 정수 | 1.x | |
+| description | String | | Yes | code에 1:1 매칭되는 문자열 | 1.x | |
+| message | String | | No | 서버에서 보내는 별도의 메시지 | 1.x | |
+
+
+## peerError
+* 피어(앱)가 catch한 에러로서 서버에 전송된다.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| code | Integer | 3 | Yes | 에러 상태를 나타내는 3자리 정수 | 1.x | |
+| description | String | | Yes | code에 1:1 매칭되는 문자열 | 1.x | |
+| message | String | | No | 피어에서 보내는 별도의 메시지 | 1.x | |
