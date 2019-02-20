@@ -1,16 +1,17 @@
 
+## Collection Name
 
-## User
+### User
 
-* 유저들의 주소록
 
-### Key
+
+## Key ( Document Id )
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
-| DocumentId |  String |  | Yes | auto created id | 1.x | |
+| |  String |  | Yes | auto created id | 1.x | |
 
-### Value
+## Value
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
