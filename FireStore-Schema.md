@@ -17,7 +17,7 @@
   }
 }
 ```
-* 아래의 property는 user 문서 내의 프로퍼티들의 상대적인 위치를 나타낸다.
+* 아래의 property는 user 문서 내의 프로퍼티들의 상대적인 위치를 나타낸다.\
 ex) 
 ```
 <tel> > deviceToken - user.<tel>.deviceToken
