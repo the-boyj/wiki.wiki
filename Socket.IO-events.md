@@ -10,7 +10,7 @@ SERVER_TO_PEER_DIAL_ACK : 시그널링 서버가 다이얼을 보낸 피어에�
 
 PEER_TO_SERVER_AWAKEN : 2번 피어가 서버에 연결할 때 보내는 요청(FCM 받아서 꺰)
 
-SERVER_TO_PEER_AWAKEN_ACK : 2번 피어가 서버에게 "awaken"을 받았음을 알림
+SERVER_TO_PEER_AWAKEN_ACK : 서버가 2번 피어에게 "awaken"을 받았음을 알림
 
 PEER_TO_SERVER_ACCEPT: 2번 피어가 전화를 허락
 
