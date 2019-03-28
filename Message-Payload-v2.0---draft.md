@@ -92,7 +92,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | None | | | | | | |
 
 
-## broadcast offer 
+## relay offer 
 * accept에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
