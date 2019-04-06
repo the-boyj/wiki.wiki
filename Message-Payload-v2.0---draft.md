@@ -62,7 +62,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | room |  string |  | Yes | FCM에 의해 전달받은 room 이름 (UUID) | 1.x | |
-| calleeId |  String |  | Yes | 통화 송신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
+| callerId |  String |  | Yes | 통화 송신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
 
 ## created 
 * 시그널링 서버가 caller에게 ACK
