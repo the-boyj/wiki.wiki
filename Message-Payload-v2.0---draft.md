@@ -77,7 +77,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 
 ## accept
-* Callee가 시그널링 서버에 통화 연결을 승인함을 알림.
+* Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
 * callee의 SDP정보를 함께 전송(Offer)
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
