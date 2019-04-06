@@ -66,8 +66,9 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 ## created 
 * 시그널링 서버가 caller에게 ACK
-* 상대가 성공적으로 푸시 알림을 받았음을 알 수 있으며
-* 최초 통화시 이 이벤트를 받은 직후 통화 화면으로 넘어갈 수 있다.
+* 상대가 성공적으로 푸시 알림을 받았음을 알 수 있다.
+* 통화 수신화면에서 발송
+* 서버의 FCM 전송 타임아웃(?)을 초과하면 통화를 실패 처리 한다.
 * 대상 callee를 제외한 기존 통화자에게 브로드캐스팅
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
