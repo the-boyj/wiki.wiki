@@ -20,7 +20,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | room |  String |  | Yes | 통화를 위한 room정보를 담고있는 uuid포멧의 문자열 | 2.0 | |
-| callerId |  String |  | Yes | 최초 통화 발신자의 uuid포멧의 문자열(=a1) | 2.0 | |
+| callerId |  String |  | Yes | 최초 통화 송신자의 uuid포멧의 문자열(=a1) | 2.0 | |
 
 ## DIAL
 * dial 이벤트에서 Caller가 시그널링 서버로 전달하는 메시지 payload
@@ -35,49 +35,32 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 
 ## DIAL 이벤트의 FCM payload
-```javascript
-// FCM payload
-{
-  'message': {
-    'token': <통화 상대의 device token>,
-    'data': {
-      ...
-    }
-  }
-}
-```
-* 통화 상대의 정보는 FCM payload상의 message > token에 존재
-* 통화 상대에게 전달되는 데이터는 FCM payload상의 message > data에 존재하며 그 구조는 다음과 같다.
-* 상대 device token은 dial이벤트의 calleeId를 이용하여 데이터베이스에서 가져온다.
+* 통화 상대에게 전달되는 데이터는 FCM payload이며 구조는 다음과 같다.
+* tel은 CREATE_ROOM 이벤트의 callerId이다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
-| room |  String |  | Yes | 통화를 위한 room 정보를 담고있는 uuid포멧의 문자열 | 1.x | |
-| caller > tel | string | | Yes | 통화 수신자의 uuid포멧의 문자열(=a1 or a2) | 1.x | |
+| room |  String |  | Yes | 통화를 위한 room 정보를 담고있는 uuid포멧의 문자열 | 2.0 | |
+| callerId | String | | Yes | 통화 송신자의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
 
 
 ## AWAKEN
 * FCM에 의해 깨어난 Callee가 시그널링 서버와 연결하면서 보내는 payload
+* callerId, calleeId는 시그널링 서버 소켓의 맵핑과 확인에 사용한다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | room |  string |  | Yes | FCM에 의해 전달받은 room 이름 (UUID) | 1.x | |
-| calleeId |  String |  | Yes | 통화 송신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
-
-## CREATED 
-* 시그널링 서버가 caller에게 ACK
-* 상대가 성공적으로 푸시 알림을 받았음을 알 수 있다.
-* 대상 callee를 제외한 기존 통화자에게 브로드캐스팅
-
-| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
-|----------|---------------|--------|----------|-------------|---------------|---------------|
+| callerId | String | | Yes | 통화 송신자의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
 | calleeId |  String |  | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
 
 ## REJECT
 * Callee가 시그널링 서버에 통화 연결을 거절함을 알림.
+* 시그널링 서버로 보내는 payload는 다음과 같다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
+| (sender) | String | | No | None | 2.0 | |
 | receiver | String | | Yes | 통화를 요청한 유저의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
 
 ## NOTIFY_REJECT
@@ -87,26 +70,27 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sender | String | | Yes | 통화를 거절한 유저의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
+| (receiver) | String | None | No | | 2.0 | |
 
 ## ACCEPT
 * Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
-* callee의 SDP정보를 함께 전송(Offer)
+* Callee의 SDP정보를 함께 전송(Offer).
+* Callee의 PeerConnection 최초 생성 시점.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
-| (sender) | String | | No | 시그널링 서버에서 해당 값 추가 | 2.0 | |
-| (receiver) | String | | No | 브로드캐스팅으로 인해 무시 | 2.0 | |
+| (sender) | String | | No | None | 2.0 | |
+| (receiver) | String | | No | None | 2.0 | |
 
 ## RELAY_OFFER
-* accept에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
-* Offer에 대해 callee로 보내는 페이로드는 다음과 같다.
+* ACCEPT에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
 | sender |  String | | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
-| (receiver) | String | | No | 브로드캐스팅으로 인해 무시된다. | 2.0 | |
+| (receiver) | String | | No | None | 2.0 | |
 
 
 ## SEND_ANSWER
@@ -115,8 +99,8 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
-| (sender) | String | | No | 클라이언트에서 null값으로 전송한다. | 2.0 | |
-| receiver | String | | No | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
+| (sender) | String | | No | None | 2.0 | |
+| receiver | String | | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
 
 ## RELAY_ANSWER
 * answer를 offer 전송자에 유니캐스트
@@ -126,7 +110,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
 | sender |  String |  | Yes | 통화 송신자의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
-| receiver |  String |  | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
+| (receiver) | String | | No | None | 2.0 | |
 
 ## SEND_ICE_CANDIDATE
 * 피어의 ICECandidate 를  시그널링 서버로 전송.
@@ -145,7 +129,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | iceCandidate | String | | Yes | IceCandidate 참조 | 1.x | |
 | sender |  String |  | Yes | 통화 송신자의 uuid 포멧의 문자열 | 2.0 | |
-| receiver |  String |  | Yes | 통화 수신자의 uuid 포멧의 문자열 | 2.0 | |
+| (receiver) |  String |  | No | None | 2.0 | |
 
 
 ## END_OF_CALL
@@ -157,12 +141,12 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 
 ## NOTIFY_END_OF_CALL
-* 피어로 부터 bye이벤트를 받았을 때 해당 room의 모든 socket으로 bye를 브로드캐스팅 한다.
+* 피어로 부터 END_OF_CALL이벤트를 받았을 때 해당 room의 모든 socket으로 NOTIFY_END_OF_CALL을 브로드캐스팅 한다.
 * sender는 브로드캐스팅에서 제외한다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
-| sender |  String |  | Yes | bye 이벤트 송신자의 uuid 포멧의 문자열 | 2.0 | |
+| sender | String |  | Yes | END_OF_CALL 이벤트 송신자의 uuid 포멧의 문자열 | 2.0 | |
 
 
 ## PEER_TO_SERVER_ERROR 
