@@ -96,7 +96,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | (receiver) | String | | No | None | 2.0 | |
 
 
-## SEND_ANSWER
+## ANSWER
 * sdp를 받은 통화 당사자가 sdp에 대한 answer를 시그널링 서버에 전송
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
