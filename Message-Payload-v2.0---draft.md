@@ -73,17 +73,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | calleeId |  String |  | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
 
-
-## ACCEPT
-* Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
-* callee의 SDP정보를 함께 전송(Offer)
-
-| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
-|----------|---------------|--------|----------|-------------|---------------|---------------|
-| sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
-| (sender) | String | | No | 시그널링 서버에서 해당 값 추가 | 2.0 | |
-| (receiver) | String | | No | 브로드캐스팅으로 인해 무시 | 2.0 | |
-
 ## REJECT
 * Callee가 시그널링 서버에 통화 연결을 거절함을 알림.
 
@@ -98,8 +87,16 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sender | String | | Yes | 통화를 거절한 유저의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
-| receiver | String | | Yes | 통화를 요청한 유저의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
 
+## ACCEPT
+* Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
+* callee의 SDP정보를 함께 전송(Offer)
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
+| (sender) | String | | No | 시그널링 서버에서 해당 값 추가 | 2.0 | |
+| (receiver) | String | | No | 브로드캐스팅으로 인해 무시 | 2.0 | |
 
 ## RELAY_OFFER
 * accept에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
