@@ -1,3 +1,5 @@
+### Last-Modified <2019-04-17>
+
 본 문서는 WebRTC-Android 2.0 다자간 통화를 위한 스펙 초안입니다.
 
 편의를 위해 3자 통화를 가정하며 
@@ -35,7 +37,8 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 
 ## DIAL 이벤트의 FCM payload
-* 통화 상대에게 전달되는 데이터는 FCM payload이며 구조는 다음과 같다.
+* DIAL 이벤트를 받은 시그널링 서버는 전달받은 calleeId를 이용해 DB에서 device token을 가져와 FCM을 송신한다.
+* 통화 상대에게 전달되는 FCM payload 구조는 다음과 같다.
 * tel은 CREATE_ROOM 이벤트의 callerId이다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
