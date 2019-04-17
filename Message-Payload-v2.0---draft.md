@@ -126,7 +126,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 
 ## RELAY_ICE_CANDIDATE
-* 시그널링 서버가 피어에게서 전달받은 Candidate를 상대에게 브로드캐스팅
+* 시그널링 서버가 피어에게서 전달받은 Candidate를 상대에게 유니캐스트
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
