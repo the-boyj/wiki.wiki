@@ -1,3 +1,4 @@
+### 각 클라이언트의 이벤트 리스너 목록
 * caller
 ```
 NOTIFY_REJECT
@@ -18,6 +19,7 @@ NOTIFY_END_OF_CALL
 SERVER_TO_PEER_ERROR
 ```
 
+### 메시지 시퀀스
 * caller
 ```
 CREATE_ROOM
@@ -95,7 +97,7 @@ END_OF_CALL
 }
 ```
 
-* log
+## 결과 로그
 ```javascript
   // server initialization
   socket.io:server initializing namespace / +0ms
