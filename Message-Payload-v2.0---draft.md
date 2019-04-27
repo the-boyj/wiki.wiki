@@ -1,4 +1,4 @@
-### Last-Modified <2019-04-17>
+### Last-Modified <2019-04-27>
 
 본 문서는 WebRTC-Android 2.0 다자간 통화를 위한 스펙 초안입니다.
 
@@ -50,6 +50,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 ## AWAKEN
 * FCM에 의해 깨어난 Callee가 시그널링 서버와 연결하면서 보내는 payload
 * callerId, calleeId는 시그널링 서버 소켓의 맵핑과 확인에 사용한다.
+* 이 이벤트 직후 통화 화면으로 전환되며 각종 이벤트 핸들러 등록
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
@@ -77,6 +78,32 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 ## ACCEPT
 * Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| None | | | | | | |
+
+## PARTICIPANTS
+* ACCEPT 이벤트시 시그널링 서버에서 사용자 앱에 통화 상대(들)의 정보를 전달함
+* Callee(a2 or a3)을 제외한 기존의 통화 참여자 정보
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+| participants | List | | Yes | 통화에 참여중인 유저 정보를 담고있는 JSON 배열. 유저가 없을 경우 빈 배열([])로 제공 | 2.0 | |
+| participanes > userId | String | | Yes | 유저의 uuid포맷의 문자열 식별자 | 2.0 | |
+| length | Integer | | Yes | 통화에 참여중인 유저 수 | 2.0 | |
+
+```json
+{
+  "participants": [
+    { "userId": "ab12b-bbssc-124sb-affgs" }
+  ],
+  "length": 1
+}
+```
+
+
+## OFFER
 * Callee의 SDP정보를 함께 전송(Offer).
 * Callee의 PeerConnection 최초 생성 시점.
 
@@ -87,7 +114,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | (receiver) | String | | No | None | 2.0 | |
 
 ## RELAY_OFFER
-* ACCEPT에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
+* OFFER에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
