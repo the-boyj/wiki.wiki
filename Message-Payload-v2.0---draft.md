@@ -78,6 +78,8 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 ## ACCEPT
 * Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
+* 시그널링 서버는 이 이벤트 핸들러에서 유저를 통화(room)에 포함시키며
+* 이후 PARTICIPANTS 이벤트를 위한 DB 접근에 최신성을 유지 (Read After Write)
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
