@@ -90,7 +90,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | participants | List | | Yes | 통화에 참여중인 유저 정보를 담고있는 JSON 배열. 유저가 없을 경우 빈 배열([])로 제공 | 2.0 | |
-| participanes > userId | String | | Yes | 유저의 uuid포맷의 문자열 식별자 | 2.0 | |
+| participants > userId | String | | Yes | 유저의 uuid포맷의 문자열 식별자 | 2.0 | |
 | length | Integer | | Yes | 통화에 참여중인 유저 수 | 2.0 | |
 
 ```json
@@ -110,8 +110,8 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
+| receiver | String | | No | None | 2.0 | |
 | (sender) | String | | No | None | 2.0 | |
-| (receiver) | String | | No | None | 2.0 | |
 
 ## RELAY_OFFER
 * OFFER에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
