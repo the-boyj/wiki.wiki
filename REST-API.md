@@ -33,7 +33,7 @@
 
 ## updateDeviceToken
 - 대상 유저의 디바이스 토큰을 변경한다.
-- http method : POST
+- http method : POST (본래 PUT이 정석이지만 device token등의 길이가 긴 관계로 관련 제약이 없는 POST를 사용합니다.)
 - Request
   - URL : .../users/{id}
   - Query
