@@ -13,6 +13,13 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 이후 임의의 통화 참여자(A1 혹은 A2)가 A3에 통화 연결 시도를 하는것을 가정합니다.
 
 
+## CONNECTION_ACK
+* 시그널링 서버에 연결 시 서버에서 클라이언트에 되돌려주는 응답
+* 클라이언트는 해당 응답을 카운팅하여 네트워크 변경으로 인한 재연결 여부를 판단할 수 있음
+
+| Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
+|----------|---------------|--------|----------|-------------|---------------|---------------|
+
 ## CREATE_ROOM
 * A1이 A2에 통화 연결을 시도하기 전(dial 이벤트 직전) 시그널링 서버에 본인의 정보와 함께 특정 이름의 room을 생성 요청
 * 이후 room 및 a1정보는 시그널링 서버 상의 A1객체에 매핑되며 별도의 payload를 필요로 하지 않는다.
@@ -62,7 +69,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
-| (sender) | String | | No | None | 2.0 | |
 | receiver | String | | Yes | 통화를 요청한 유저의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
 
 ## NOTIFY_REJECT
@@ -72,7 +78,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sender | String | | Yes | 통화를 거절한 유저의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
-| (receiver) | String | None | No | | 2.0 | |
 
 ## ACCEPT
 * Callee(a2 or a3)가 시그널링 서버에 통화 연결을 승인함을 알림.
@@ -106,12 +111,13 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 ## OFFER
 * Callee의 SDP정보를 함께 전송(Offer).
 * Callee의 PeerConnection 최초 생성 시점.
+* 네트워크 변경에 의한 재연결 시 최초 진입점이며, sender 프로퍼티를 이용하여 세션 재생성
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
 | receiver | String | | No | None | 2.0 | |
-| (sender) | String | | No | None | 2.0 | |
+| sender | String | | No | None | 2.0 | 네트워크 변경시 새션 생성을 위해 사용합니다. |
 
 ## RELAY_OFFER
 * OFFER에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
@@ -120,7 +126,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
 | sender |  String | | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
-| (receiver) | String | | No | None | 2.0 | |
 
 
 ## ANSWER
@@ -129,7 +134,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
-| (sender) | String | | No | None | 2.0 | |
 | receiver | String | | Yes | 통화 수신자의 uuid포멧의 문자열(=a2 or a3) | 2.0 | |
 
 ## RELAY_ANSWER
@@ -140,7 +144,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 1.x | |
 | sender |  String |  | Yes | 통화 송신자의 uuid포멧의 문자열(=a1 or a2) | 2.0 | |
-| (receiver) | String | | No | None | 2.0 | |
 
 ## SEND_ICE_CANDIDATE
 * 피어의 ICECandidate 를  시그널링 서버로 전송.
@@ -148,7 +151,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | iceCandidate | String | | Yes | IceCandidate 참조 | 1.x | |
-| (sender) | String | | No | 시그널링 서버에서 해당 값 추가 | 2.0 | |
+| sender | String | | Yes | 네트워크 변경시 세션 생성 시점까지 대기하기 위해 사 | 2.0 | |
 | receiver |  String |  | Yes | 통화 수신자의 uuid 포멧의 문자열 | 2.0 | |
 
 
@@ -159,7 +162,6 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | iceCandidate | String | | Yes | IceCandidate 참조 | 1.x | |
 | sender |  String |  | Yes | 통화 송신자의 uuid 포멧의 문자열 | 2.0 | |
-| (receiver) |  String |  | No | None | 2.0 | |
 
 
 ## END_OF_CALL
@@ -173,10 +175,13 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 ## NOTIFY_END_OF_CALL
 * 피어로 부터 END_OF_CALL이벤트를 받았을 때 해당 room의 모든 socket으로 NOTIFY_END_OF_CALL을 브로드캐스팅 한다.
 * sender는 브로드캐스팅에서 제외한다.
+* timeout 여부를 확인할 수 있으며 클라이언트는 이를 통해 네트워크 변경으로 인한 재연결 성공 여부를 확인할 수 있다.
+* timeout: true일 때 상대와 미디어 교환이 가능한 상태일 경우 재연결에 성공했다고 판단한다.
 
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sender | String |  | Yes | END_OF_CALL 이벤트 송신자의 uuid 포멧의 문자열 | 2.0 | |
+| timeout | Boolean | | Yes | ping-timeout에 의한 연결 종료인지 여 | 2.0 | |
 
 
 ## PEER_TO_SERVER_ERROR 
