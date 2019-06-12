@@ -117,7 +117,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sdp | String | | Yes | SDP(Session Description Protocol) 참조 | 2.0 | |
 | receiver | String | | No | None | 2.0 | |
-| sender | String | | No | None | 2.0 | 네트워크 변경시 새션 생성을 위해 사용합니다. |
+| sender | String | | No | None | 2.0 | 네트워크 변경시 세션 생성을 위해 사용합니다. |
 
 ## RELAY_OFFER
 * OFFER에 의해 전달받은 sdp를 sender를 제외한 상대에 브로드캐스팅
@@ -181,7 +181,7 @@ a1, a2, a3은 device token에 매핑된 서비스 유니크한 아이디값을 �
 | Property |      Type     | Length | Not Null | Description | Introduced at | Deprecated at |
 |----------|---------------|--------|----------|-------------|---------------|---------------|
 | sender | String |  | Yes | END_OF_CALL 이벤트 송신자의 uuid 포멧의 문자열 | 2.0 | |
-| timeout | Boolean | | Yes | ping-timeout에 의한 연결 종료인지 여 | 2.0 | |
+| timeout | Boolean | | Yes | ping-timeout에 의한 연결 종료인지 여부 | 2.0 | |
 
 
 ## PEER_TO_SERVER_ERROR 
